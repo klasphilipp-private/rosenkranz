@@ -1,7 +1,7 @@
 {
   "source": "https://services.mobile.de/search-api/search",
   "dealerProfile": "https://home.mobile.de/AUTOMOBILE-ROSENKRANZ",
-  "updated": "2026-11-28T18:30:05.235467+00:00",
+  "updated": "2026-11-29T07:26:44.326674+00:00",
   "apiTotal": 35,
   "vehiclesWithImages": 35,
   "exactDuplicatesRemoved": 0,
@@ -3419,7 +3419,7 @@
     },
     {
       "id": "58152147387808",
-      "modificationDate": "2026-11-26T13:15:10+01:00",
+      "modificationDate": "2026-11-29T01:24:54+01:00",
       "title": "Subaru Forester 2.0 ie 100 kW AWD Exclusive",
       "price": "39.950 €",
       "priceAmount": 39950.0,
@@ -3517,7 +3517,7 @@
     },
     {
       "id": "58664863951136",
-      "modificationDate": "2026-11-28T14:53:08+01:00",
+      "modificationDate": "2026-11-29T01:24:54+01:00",
       "title": "Subaru BRZ Sport - STI Paket - Checkheft - Garantie",
       "price": "36.300 €",
       "priceAmount": 36300.0,
