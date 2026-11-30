@@ -22,7 +22,7 @@ Der Freigabeweg von DEV_TEST zu PROD und seine noch offenen IONOS-Voraussetzunge
 
 ## Mobile.de-Bestand
 
-`scripts/sync-mobile-inventory.py` liest alle Ergebnisseiten der offiziellen mobile.de Search API aus, erstellt Angebotsdetailseiten und aktualisiert `inventory.json`. Der Workflow synchronisiert den Bestand stündlich und schließt Anzeigen ohne Fahrzeugfoto sowie exakte Dubletten aus. Zugangsdaten gehören ausschließlich in GitHub Actions Secrets, nie in HTML oder Git. Siehe [offizielle API-Übersicht](https://services.mobile.de/manual/index.html) und [Search-API-Dokumentation](https://services.mobile.de/docs/search-api.html).
+`scripts/sync-mobile-inventory.py` liest alle Ergebnisseiten der offiziellen mobile.de Search API aus, erstellt Angebotsdetailseiten und aktualisiert `inventory.json`. Der Workflow ist zweimal pro Stunde geplant; GitHub Actions kann geplante Läufe verzögern. Er schließt Anzeigen ohne Fahrzeugfoto sowie exakte Dubletten aus. Nur generierte Fahrzeug- und Bewertungsdaten dürfen automatisch zu IONOS; Änderungen an Website oder Deployment bleiben manuell freizugeben. Unabhängige Worker-, Test- oder Dokumentationsänderungen blockieren eine reine Datenaktualisierung nicht. Zugangsdaten gehören ausschließlich in GitHub Actions Secrets, nie in HTML oder Git. Siehe [offizielle API-Übersicht](https://services.mobile.de/manual/index.html) und [Search-API-Dokumentation](https://services.mobile.de/docs/search-api.html).
 
 ## Google Places
 

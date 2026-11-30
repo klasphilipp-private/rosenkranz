@@ -19,11 +19,44 @@ PUBLIC_DATA = {
 }
 EXCLUDED_ROOTS = {"scripts", "docs", "tests", "deploy", "workers"}
 AUTO_DATA_FILES = {"inventory.json", "google-reviews.json", "sitemap.xml"}
+DEPLOY_CONTROL_FILES = {
+    ".github/workflows/deploy-dev-test.yml",
+    ".github/workflows/deploy-prod-preview.yml",
+    ".github/workflows/prepare-prod-promotion.yml",
+    ".github/workflows/refresh-preview-data.yml",
+    "deploy/dev-test-hardening.htaccess",
+    "scripts/check_approved_release.py",
+    "scripts/deploy_prod_preview.py",
+    "scripts/htaccess_hardening.py",
+    "scripts/prepare-production-seo.py",
+    "scripts/promote_refreshed_data.py",
+    "scripts/release_files.py",
+    "scripts/sync-mobile-inventory.py",
+    "scripts/sync-google-reviews.py",
+    "scripts/validate_production_release.py",
+}
 
 
 def auto_data_file(name: str) -> bool:
     """Only these generated public files may bypass manual content approval."""
     return name in AUTO_DATA_FILES or bool(re.fullmatch(r"angebote/[a-z0-9-]+/index\.html", name))
+
+
+def requires_website_approval(name: str) -> bool:
+    """Keep site and deployment changes gated, but ignore unrelated repo code."""
+    if auto_data_file(name):
+        return False
+    if name in DEPLOY_CONTROL_FILES:
+        return True
+    path = Path(name)
+    if not path.parts or path.parts[0] in EXCLUDED_ROOTS or any(part.startswith(".") for part in path.parts):
+        return False
+    return path.suffix.lower() in PUBLIC_TYPES or name in PUBLIC_DATA
+
+
+def data_refresh_source_allowed(base: str, sha: str) -> bool:
+    changed = subprocess.check_output(["git", "diff", "--name-only", base, sha], text=True).splitlines()
+    return not any(requires_website_approval(name) for name in changed)
 
 
 def public_files(source: Path, *, include_maintenance: bool) -> list[Path]:
