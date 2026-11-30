@@ -3,8 +3,9 @@ import io
 import stat
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
-from scripts.release_files import auto_data_file, file_delta, manifest_bytes, public_files, release_manifest, selected_manifest, verify_remote_files
+from scripts.release_files import auto_data_file, data_refresh_source_allowed, file_delta, manifest_bytes, public_files, release_manifest, requires_website_approval, selected_manifest, verify_remote_files
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -54,6 +55,18 @@ class ReleaseFilesTests(unittest.TestCase):
             self.assertTrue(auto_data_file(name))
         for name in ("forms.js", "index.html", "header.html", "assets/logo-header.png", "angebote.html"):
             self.assertFalse(auto_data_file(name))
+            self.assertTrue(requires_website_approval(name))
+        for name in ("inventory.json", "google-reviews.json", "sitemap.xml", "angebote/c3-123/index.html",
+                     "workers/forms/src/index.js", "tests/forms-worker.test.mjs", "scripts/send-live-test-mails.mjs"):
+            self.assertFalse(requires_website_approval(name))
+        for name in ("scripts/deploy_prod_preview.py", "scripts/release_files.py", ".github/workflows/deploy-prod-preview.yml"):
+            self.assertTrue(requires_website_approval(name))
+
+    def test_auto_refresh_ignores_unrelated_code_but_blocks_release_code(self):
+        with patch("scripts.release_files.subprocess.check_output", return_value="inventory.json\nworkers/forms/src/index.js\nscripts/send-live-test-mails.mjs\n"):
+            self.assertTrue(data_refresh_source_allowed("old", "new"))
+        with patch("scripts.release_files.subprocess.check_output", return_value="inventory.json\nscripts/deploy_prod_preview.py\n"):
+            self.assertFalse(data_refresh_source_allowed("old", "new"))
 
 
 if __name__ == "__main__":

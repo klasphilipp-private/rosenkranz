@@ -14,7 +14,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-from release_files import auto_data_file, file_delta, manifest_bytes, release_manifest, selected_manifest, verify_remote_files
+from release_files import auto_data_file, data_refresh_source_allowed, file_delta, manifest_bytes, release_manifest, selected_manifest, verify_remote_files
 
 
 # The former preview hostname no longer resolves after the public domain went live.
@@ -240,11 +240,8 @@ def main():
                     raise RuntimeError("Automatic PROD release contains non-data files; manual approval required")
                 if subprocess.run(["git", "merge-base", "--is-ancestor", prior.get("sourceCommit", ""), SHA], check=False).returncode:
                     raise RuntimeError("Automatic PROD data release would move backwards")
-                source_changes = subprocess.check_output(
-                    ["git", "diff", "--name-only", prior["sourceCommit"], SHA], text=True
-                ).splitlines()
-                if not all(auto_data_file(name) for name in source_changes):
-                    raise RuntimeError("Automatic PROD data release includes unapproved source changes")
+                if not data_refresh_source_allowed(prior["sourceCommit"], SHA):
+                    raise RuntimeError("Automatic PROD data release includes unapproved website or deployment changes")
             print(f"PROD delta: {len(changed)} changed, {len(deleted)} deleted, {len(files) - len(changed)} unchanged.", flush=True)
             release = f"__releases/{SHA}"
             existing_releases = set(sftp.listdir("__releases"))
