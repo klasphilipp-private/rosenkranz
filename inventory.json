@@ -1,14 +1,14 @@
 {
   "source": "https://services.mobile.de/search-api/search",
   "dealerProfile": "https://home.mobile.de/AUTOMOBILE-ROSENKRANZ",
-  "updated": "2026-11-29T07:26:44.326674+00:00",
+  "updated": "2026-12-01T06:09:05.099378+00:00",
   "apiTotal": 35,
   "vehiclesWithImages": 35,
   "exactDuplicatesRemoved": 0,
   "vehicles": [
     {
       "id": "374815118",
-      "modificationDate": "2026-11-26T21:36:40+01:00",
+      "modificationDate": "2026-12-01T00:13:20+01:00",
       "title": "Citroën eC4 136 Shine | ACC - Nav - LED - RCam -",
       "price": "30.690 €",
       "priceAmount": 30690.0,
@@ -1570,7 +1570,7 @@
     },
     {
       "id": "452434461",
-      "modificationDate": "2026-11-26T20:49:16+01:00",
+      "modificationDate": "2026-12-01T00:14:51+01:00",
       "title": "Ford F 150 F150 Raptor - LuxuryPaket, Glasdach, Performance",
       "price": "69.615 €",
       "priceAmount": 69615.0,
@@ -3517,7 +3517,7 @@
     },
     {
       "id": "58664863951136",
-      "modificationDate": "2026-11-29T01:24:54+01:00",
+      "modificationDate": "2026-12-01T00:13:20+01:00",
       "title": "Subaru BRZ Sport - STI Paket - Checkheft - Garantie",
       "price": "36.300 €",
       "priceAmount": 36300.0,
