@@ -1,14 +1,14 @@
 {
   "source": "https://services.mobile.de/search-api/search",
   "dealerProfile": "https://home.mobile.de/AUTOMOBILE-ROSENKRANZ",
-  "updated": "2026-12-02T02:28:56.793229+00:00",
+  "updated": "2026-12-03T01:06:48.021300+00:00",
   "apiTotal": 35,
   "vehiclesWithImages": 35,
   "exactDuplicatesRemoved": 0,
   "vehicles": [
     {
       "id": "374815118",
-      "modificationDate": "2026-12-01T21:47:26+01:00",
+      "modificationDate": "2026-12-03T00:12:55+01:00",
       "title": "Citroën eC4 136 Shine | ACC - Nav - LED - RCam -",
       "price": "30.690 €",
       "priceAmount": 30690.0,
@@ -237,7 +237,7 @@
     },
     {
       "id": "395616079",
-      "modificationDate": "2026-12-01T21:52:14+01:00",
+      "modificationDate": "2026-12-03T00:12:55+01:00",
       "title": "Subaru New_Crosstrek Subaru Crosstreck 2.0ie Comfort",
       "price": "36.290 €",
       "priceAmount": 36290.0,
@@ -1000,7 +1000,7 @@
     },
     {
       "id": "44145244284352",
-      "modificationDate": "2026-12-01T19:50:48+01:00",
+      "modificationDate": "2026-12-03T00:12:55+01:00",
       "title": "Citroën Berlingo VANDERER ONE inkl. Aufstelldach 100PS HDi",
       "price": "55.595 €",
       "priceAmount": 55595.0,
@@ -1570,7 +1570,7 @@
     },
     {
       "id": "452434461",
-      "modificationDate": "2026-12-01T21:35:13+01:00",
+      "modificationDate": "2026-12-03T00:12:55+01:00",
       "title": "Ford F 150 F150 Raptor - LuxuryPaket, Glasdach, Performance",
       "price": "69.615 €",
       "priceAmount": 69615.0,
@@ -3419,7 +3419,7 @@
     },
     {
       "id": "58152147387808",
-      "modificationDate": "2026-12-01T15:56:25+01:00",
+      "modificationDate": "2026-12-03T00:12:55+01:00",
       "title": "Subaru Forester 2.0 ie 100 kW AWD Exclusive",
       "price": "39.950 €",
       "priceAmount": 39950.0,
@@ -3517,7 +3517,7 @@
     },
     {
       "id": "58664863951136",
-      "modificationDate": "2026-12-01T15:29:05+01:00",
+      "modificationDate": "2026-12-03T00:12:55+01:00",
       "title": "Subaru BRZ Sport - STI Paket - Checkheft - Garantie",
       "price": "36.300 €",
       "priceAmount": 36300.0,
